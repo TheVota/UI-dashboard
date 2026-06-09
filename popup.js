@@ -103,15 +103,6 @@ async function loadDashboard({ force = false } = {}) {
 }
 
 async function loadWeather({ force = false } = {}) {
-  renderWeather({
-    condition: "rain",
-    place: "雨モード",
-    score: 86,
-    status: "雨の気配",
-    text: "雨粒モード。しずくがガラスをつたる背景です。"
-  });
-  return;
-
   try {
     const cached = await readWeatherCache();
     if (!force && cached && Date.now() - cached.updatedAt < WEATHER_CACHE_TTL) {
