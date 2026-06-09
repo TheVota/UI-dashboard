@@ -36,23 +36,30 @@ body {
 
 body[data-weather="rain"] {
   background:
-    radial-gradient(circle at 14% 0%, rgba(106, 169, 216, 0.62), transparent 32%),
-    radial-gradient(circle at 94% 10%, rgba(243, 154, 182, 0.32), transparent 30%),
-    linear-gradient(180deg, #eef8ff 0%, #fff4f8 58%, #fff 100%);
+    radial-gradient(circle at 10% 0%, rgba(106, 169, 216, 0.78), transparent 34%),
+    radial-gradient(circle at 96% 8%, rgba(243, 154, 182, 0.48), transparent 28%),
+    linear-gradient(180deg, #dff4ff 0%, #f6ecff 48%, #fff5fa 100%);
 }
 
 body[data-weather="cloud"] {
   background:
-    radial-gradient(circle at 12% 0%, rgba(190, 210, 224, 0.72), transparent 34%),
-    radial-gradient(circle at 94% 8%, rgba(255, 228, 236, 0.48), transparent 30%),
-    linear-gradient(180deg, #f4f8fb 0%, #fff9fb 58%, #fff 100%);
+    radial-gradient(circle at 12% 0%, rgba(164, 194, 216, 0.78), transparent 34%),
+    radial-gradient(circle at 94% 8%, rgba(255, 228, 236, 0.62), transparent 30%),
+    linear-gradient(180deg, #ecf4fa 0%, #f8f1fb 54%, #fff8fb 100%);
 }
 
 body[data-weather="sun"] {
   background:
-    radial-gradient(circle at 12% 0%, rgba(255, 216, 107, 0.45), transparent 30%),
-    radial-gradient(circle at 94% 10%, rgba(158, 215, 238, 0.44), transparent 32%),
-    linear-gradient(180deg, #fbfdff 0%, #fff8fb 58%, #fff 100%);
+    radial-gradient(circle at 14% 0%, rgba(255, 216, 107, 0.68), transparent 30%),
+    radial-gradient(circle at 94% 10%, rgba(158, 215, 238, 0.58), transparent 32%),
+    linear-gradient(180deg, #fbfdff 0%, #fff2f8 56%, #fff 100%);
+}
+
+body[data-weather="snow"] {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(222, 244, 255, 0.92), transparent 36%),
+    radial-gradient(circle at 92% 8%, rgba(243, 154, 182, 0.34), transparent 30%),
+    linear-gradient(180deg, #f0fbff 0%, #f8f1ff 54%, #fff 100%);
 }
 
 .weather-layer {
@@ -68,34 +75,58 @@ body[data-weather="sun"] {
 body[data-weather="rain"] .weather-layer {
   opacity: 1;
   background-image:
-    linear-gradient(160deg, rgba(106, 169, 216, 0.32) 0 2px, transparent 2px 18px),
-    linear-gradient(160deg, rgba(243, 154, 182, 0.18) 0 2px, transparent 2px 22px);
-  background-position: 0 0, 26px 12px;
-  background-size: 34px 42px, 48px 58px;
-  animation: rain-fall 760ms linear infinite;
+    linear-gradient(165deg, rgba(50, 124, 184, 0.46) 0 2px, transparent 2px 22px),
+    linear-gradient(165deg, rgba(243, 154, 182, 0.28) 0 2px, transparent 2px 28px),
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.48), transparent 16%);
+  background-position: 0 0, 28px 16px, 0 0;
+  background-size: 30px 44px, 44px 60px, 180px 160px;
+  animation: rain-fall 640ms linear infinite;
 }
 
 body[data-weather="cloud"] .weather-layer {
-  opacity: 0.52;
+  opacity: 0.78;
   background:
-    radial-gradient(ellipse at 20% 16%, rgba(255, 255, 255, 0.72), transparent 34%),
-    radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.54), transparent 32%);
+    radial-gradient(ellipse at 20% 14%, rgba(255, 255, 255, 0.88), transparent 30%),
+    radial-gradient(ellipse at 76% 18%, rgba(255, 255, 255, 0.72), transparent 28%),
+    radial-gradient(ellipse at 46% 0%, rgba(158, 215, 238, 0.28), transparent 34%);
 }
 
 body[data-weather="sun"] .weather-layer {
-  opacity: 0.5;
+  opacity: 0.72;
   background:
-    radial-gradient(circle at 82% 8%, rgba(255, 216, 107, 0.36), transparent 22%),
-    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.62), transparent 18%);
+    radial-gradient(circle at 84% 8%, rgba(255, 216, 107, 0.58), transparent 18%),
+    linear-gradient(115deg, transparent 0 34%, rgba(255, 255, 255, 0.42) 34% 40%, transparent 40% 100%),
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.72), transparent 16%);
+}
+
+body[data-weather="snow"] .weather-layer {
+  opacity: 0.86;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 2px, transparent 2px),
+    radial-gradient(circle, rgba(158, 215, 238, 0.42) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 6%, rgba(243, 154, 182, 0.24), transparent 18%);
+  background-position: 0 0, 18px 24px, 0 0;
+  background-size: 32px 42px, 46px 58px, 180px 140px;
+  animation: snow-fall 1800ms linear infinite;
 }
 
 @keyframes rain-fall {
   from {
-    background-position: 0 -48px, 26px -58px;
+    background-position: 0 -48px, 28px -60px, 0 0;
   }
 
   to {
-    background-position: 0 0, 26px 12px;
+    background-position: 0 0, 28px 16px, 0 0;
+  }
+}
+
+@keyframes snow-fall {
+  from {
+    background-position: 0 -42px, 18px -58px, 0 0;
+  }
+
+  to {
+    background-position: 0 0, 18px 24px, 0 0;
   }
 }
 

@@ -634,7 +634,7 @@ function weatherViewModel({ place, code, temperature, precipitation, rain, showe
 
   if (snowy) {
     return {
-      condition: "rain",
+      condition: "snow",
       place,
       score,
       status: `雪まじり ${tempText}`,
