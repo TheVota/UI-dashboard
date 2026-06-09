@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>しぐれうい ダッシュボード</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <div id="weatherLayer" class="weather-layer" aria-hidden="true"></div>
+    <main class="app">
+      <header class="hero">
+        <div class="brand">
+          <img src="icons/icon48.png" width="48" height="48" alt="">
+          <div>
+            <p class="eyebrow">非公式アプリ</p>
+            <h1>UI dashboard</h1>
+            <p id="unreadLabel" class="hero-meta"></p>
+          </div>
+        </div>
+        <button id="refreshButton" class="icon-button" type="button" title="更新" aria-label="更新">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <section class="quick-links" aria-label="公式リンク">
+        <a href="https://ui-shig.jp/ui_shig/" target="_blank" rel="noreferrer">公式</a>
+        <a href="https://www.youtube.com/@ui_shig" target="_blank" rel="noreferrer">YouTube</a>
+        <a href="https://x.com/ui_shig" target="_blank" rel="noreferrer">X</a>
+        <a href="https://ui-shig.booth.pm/" target="_blank" rel="noreferrer">BOOTH</a>
+      </section>
+
+      <section aria-labelledby="weatherTitle">
+        <div class="section-heading">
+          <h2 id="weatherTitle">雨ポイント</h2>
+          <span id="weatherPlace">取得中</span>
+        </div>
+        <article class="weather-card">
+          <div>
+            <p id="weatherStatus" class="weather-status">天気を確認中</p>
+            <p id="weatherText" class="weather-text">現在の空模様に合わせて背景が変わります</p>
+          </div>
+          <div class="weather-score">
+            <span id="rainScore">--</span>
+            <small>rain</small>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="moodTitle">
+        <div class="section-heading">
+          <h2 id="moodTitle">今日のうい指数</h2>
+          <span id="moodLabel"></span>
+        </div>
+        <article class="mood-card">
+          <div class="gauge" aria-hidden="true"><span id="moodGauge"></span></div>
+          <p id="moodText"></p>
+        </article>
+      </section>
+
+      <section class="countdowns" aria-labelledby="countdownTitle">
+        <div class="section-heading">
+          <h2 id="countdownTitle">記念日</h2>
+          <span id="todayLabel"></span>
+        </div>
+        <div id="countdownList" class="countdown-grid"></div>
+      </section>
+
+      <section class="schedule-section" aria-labelledby="scheduleTitle">
+        <div class="section-heading">
+          <h2 id="scheduleTitle">配信予定</h2>
+          <a href="https://www.youtube.com/@ui_shig/streams" target="_blank" rel="noreferrer">予定を見る</a>
+        </div>
+        <div id="scheduleList" class="feed-list spotlight-list" aria-live="polite"></div>
+      </section>
+
+      <nav class="tabs" aria-label="表示切り替え">
+        <button class="tab is-active" type="button" data-tab="videosPanel">動画</button>
+        <button class="tab" type="button" data-tab="shortsPanel">Shorts</button>
+        <button class="tab" type="button" data-tab="goodsPanel">グッズ</button>
+        <button class="tab" type="button" data-tab="linksPanel">リンク</button>
+      </nav>
+
+      <section id="videosPanel" class="tab-panel is-active" aria-labelledby="videoTitle">
+        <div class="section-heading">
+          <h2 id="videoTitle">最新動画</h2>
+          <a href="https://www.youtube.com/@ui_shig/videos" target="_blank" rel="noreferrer">動画を見る</a>
+        </div>
+        <div id="videoList" class="feed-list" aria-live="polite"></div>
+      </section>
+
+      <section id="shortsPanel" class="tab-panel" aria-labelledby="shortsTitle">
+        <div class="section-heading">
+          <h2 id="shortsTitle">Shorts</h2>
+          <a href="https://www.youtube.com/@ui_shig/shorts" target="_blank" rel="noreferrer">Shortsを見る</a>
+        </div>
+        <div id="shortsList" class="feed-list" aria-live="polite"></div>
+      </section>
+
+      <section id="goodsPanel" class="tab-panel" aria-labelledby="goodsTitle">
+        <div class="section-heading">
+          <h2 id="goodsTitle">グッズ</h2>
+          <a href="https://ui-shig.booth.pm/" target="_blank" rel="noreferrer">ショップ</a>
+        </div>
+        <div id="goodsList" class="feed-list" aria-live="polite"></div>
+      </section>
+
+      <section id="linksPanel" class="tab-panel" aria-labelledby="linksTitle">
+        <div class="section-heading">
+          <h2 id="linksTitle">リンクとタグ</h2>
+        </div>
+        <div id="linkList" class="link-grid"></div>
+        <div id="tagList" class="tag-grid"></div>
+      </section>
+
+      <section aria-labelledby="tweetTitle">
+        <div class="section-heading">
+          <h2 id="tweetTitle">本人のX</h2>
+          <a href="https://x.com/ui_shig" target="_blank" rel="noreferrer">開く</a>
+        </div>
+        <article class="tweet-card">
+          <p>最新ポストはX側の表示制限があるため、公式Xを開いて確認してください。</p>
+          <div class="tweet-actions">
+            <a href="https://x.com/ui_shig" target="_blank" rel="noreferrer">公式X</a>
+            <a href="https://x.com/search?q=from%3Aui_shig&src=typed_query&f=live" target="_blank" rel="noreferrer">最新検索</a>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="favoriteTitle">
+        <div class="section-heading">
+          <h2 id="favoriteTitle">お気に入り動画</h2>
+        </div>
+        <form id="favoriteForm" class="save-form">
+          <input id="favoriteInput" type="url" placeholder="YouTube URLを追加" aria-label="お気に入り動画URL">
+          <button type="submit">追加</button>
+        </form>
+        <div id="favoriteList" class="compact-list"></div>
+      </section>
+
+      <section aria-labelledby="memoTitle">
+        <div class="section-heading">
+          <h2 id="memoTitle">メモ</h2>
+          <span id="memoStatus"></span>
+        </div>
+        <textarea id="memoInput" rows="3" placeholder="次見る配信、買いたいグッズなど"></textarea>
+      </section>
+
+      <footer>
+        <span id="statusText">読み込み中</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
